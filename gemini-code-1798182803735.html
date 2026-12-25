@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Saheli</title>
+  <style>
+    :root {
+      --bg-top: #072617;
+      --bg-mid: #0b3320;
+      --bg-bottom: #4a151b;
+      --gold: #f5d061;
+      --cream: #fff7e6;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --coral-1: #ff6b6b;
+      --coral-2: #e84c63;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+      color: var(--cream);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 28px 16px 60px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Falling Snow */
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.75;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) translateX(20px);
+      }
+    }
+
+    /* Side Fairy Lights */
+    .lights {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .lights.left { left: 6px; }
+    .lights.right { right: 6px; }
+
+    .bulb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.35; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Main Card Container */
+    .card {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      padding: 18px 16px 32px;
+    }
+
+    /* Christmas Tree */
+    .tree {
+      position: relative;
+      width: 160px;
+      height: 175px;
+      margin: 10px auto 18px;
+    }
+
+    .star {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 26px;
+      color: var(--gold);
+      text-shadow: 0 0 14px rgba(245, 208, 97, 0.95);
+      z-index: 5;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.15); }
+    }
+
+    .tier {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: solid transparent;
+      border-right: solid transparent;
+      border-bottom: solid #1b7a43;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .tier-1 { top: 20px; border-left-width: 34px; border-right-width: 34px; border-bottom-width: 48px; border-bottom-color: #239653; }
+    .tier-2 { top: 52px; border-left-width: 50px; border-right-width: 50px; border-bottom-width: 58px; border-bottom-color: #1c7e44; }
+    .tier-3 { top: 88px; border-left-width: 68px; border-right-width: 68px; border-bottom-width: 64px; border-bottom-color: #156636; }
+
+    .trunk {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 26px;
+      background: #6b3e26;
+      border-radius: 2px;
+    }
+
+    .ornament {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      z-index: 4;
+      animation: twinkle 1.4s ease-in-out infinite alternate;
+    }
+
+    /* Typography */
+    .small {
+      font-size: 20px;
+      color: #f3e6c8;
+      margin-bottom: 4px;
+      letter-spacing: 0.4px;
+    }
+
+    #name {
+      font-size: 46px;
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 0 2px 18px rgba(245, 208, 97, 0.35);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .wish {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #e9e4d8;
+      max-width: 300px;
+      margin: 0 auto 24px;
+    }
+
+    /* Countdown Boxes */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .time-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-width: 78px;
+      backdrop-filter: blur(6px);
+    }
+
+    .time-num {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .time-label {
+      font-size: 12px;
+      color: #d6d0c4;
+    }
+
+    /* Gift Box */
+    .gift-wrap {
+      position: relative;
+      width: 96px;
+      height: 86px;
+      margin: 0 auto 22px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .gift-wrap:hover {
+      transform: scale(1.05);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 10px;
+      left: -4px;
+      width: 104px;
+      height: 22px;
+      background: #e63946;
+      border-radius: 5px;
+      z-index: 3;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 100%;
+      background: var(--gold);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 16px;
+      z-index: 4;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 14px;
+      border: 4px solid var(--gold);
+      border-radius: 50% 50% 0 50%;
+    }
+
+    .gift-bow::before { left: 0; transform: rotate(-20deg); }
+    .gift-bow::after { right: 0; border-radius: 50% 50% 50% 0; transform: rotate(20deg); }
+
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 96px;
+      height: 58px;
+      background: #c92a37;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .gift-body::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 100%;
+      background: var(--gold);
+    }
+
+    .gift-wrap.opened .gift-lid {
+      transform: translateY(-22px) rotate(-12deg);
+    }
+
+    .gift-wrap.opened .gift-bow {
+      transform: translateX(-50%) translateY(-22px) rotate(-12deg);
+    }
+
+    /* CTA Button */
+    #giftBtn {
+      background: linear-gradient(135deg, var(--coral-1), var(--coral-2));
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(232, 76, 99, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    #giftBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(232, 76, 99, 0.6);
+    }
+
+    /* Secret Message Card */
+    .secret {
+      margin-top: 22px;
+      background: #fff9f0;
+      color: #3a2618;
+      padding: 0 22px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.55s ease;
+    }
+
+    .secret.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      max-height: 600px;
+      padding: 24px 22px;
+    }
+
+    .secret h2 {
+      font-size: 22px;
+      color: #9e2a2b;
+      margin-bottom: 12px;
+    }
+
+    .secret p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #4a3525;
+    }
+
+    .secret p + p {
+      margin-top: 12px;
+    }
+
+    .secret .sign-off {
+      margin-top: 16px;
+      font-style: italic;
+      font-weight: 600;
+      color: #9e2a2b;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+  <div class="lights left" id="lightsLeft"></div>
+  <div class="lights right" id="lightsRight"></div>
+
+  <main class="card">
+    <div class="tree" id="tree">
+      <div class="star">★</div>
+      <div class="tier tier-1"></div>
+      <div class="tier tier-2"></div>
+      <div class="tier tier-3"></div>
+      <div class="trunk"></div>
+    </div>
+
+    <p class="small">Merry Christmas,</p>
+    <h1 id="name">Saheli</h1>
+    <p class="wish">
+      May your Christmas glow as bright as your smile, today and always.
+    </p>
+
+    <div class="countdown">
+      <div class="time-box">
+        <span class="time-num" id="days">00</span>
+        <span class="time-label">days</span>
+      </div>
+      <div class="time-box">
+        <span class="time-num" id="hours">00</span>
+        <span class="time-label">hours</span>
+      </div>
+      <div class="time-box">
+        <span class="time-num">25</span>
+        <span class="time-label">Dec</span>
+      </div>
+    </div>
+
+    <div class="gift-wrap" id="giftBox" aria-label="Gift box">
+      <div class="gift-bow"></div>
+      <div class="gift-lid"></div>
+      <div class="gift-body"></div>
+    </div>
+
+    <button id="giftBtn">✦ Tap to open your gift ✦</button>
+
+    <div class="secret" id="secret">
+      <h2>For you, Saheli</h2>
+      <p>
+        You are my favourite Christmas miracle. Even from afar, your presence
+        has quietly turned this Christmas into the most beautiful one I have
+        ever known. Every light on this tree feels like a reminder of how much
+        warmth you bring into my life.
+      </p>
+      <p>
+        We may not have met in person yet, and there may be distance between us
+        today—but I know our day is coming soon. Until I can finally see you
+        face to face and say all of this for real, just know that you are the
+        best part of my year, and the only wish I ever needed.
+      </p>
+      <p class="sign-off">— Counting down the days until we meet ❤️</p>
+    </div>
+  </main>
+
+  <script>
+    // 1. Snowflakes
+    const snowContainer = document.getElementById("snow");
+    for (let i = 0; i < 45; i++) {
+      const flake = document.createElement("div");
+      flake.className = "snowflake";
+      const size = Math.random() * 4 + 2;
+      flake.style.width = `${size}px`;
+      flake.style.height = `${size}px`;
+      flake.style.left = `${Math.random() * 100}vw`;
+      flake.style.animationDuration = `${Math.random() * 5 + 5}s`;
+      flake.style.animationDelay = `${Math.random() * 5}s`;
+      snowContainer.appendChild(flake);
+    }
+
+    // 2. Side Fairy Lights
+    const colors = ["#ff4d6d", "#ffd166", "#06d6a0", "#4cc9f0", "#f72585"];
+    function buildLights(container) {
+      for (let i = 0; i < 16; i++) {
+        const bulb = document.createElement("div");
+        bulb.className = "bulb";
+        const color = colors[i % colors.length];
+        bulb.style.background = color;
+        bulb.style.boxShadow = `0 0 10px ${color}, 0 0 18px ${color}`;
+        bulb.style.animationDelay = `${(i % 5) * 0.35}s`;
+        container.appendChild(bulb);
+      }
+    }
+    buildLights(document.getElementById("lightsLeft"));
+    buildLights(document.getElementById("lightsRight"));
+
+    // 3. Tree Ornaments
+    const tree = document.getElementById("tree");
+    const ornamentPositions = [
+      { top: 48, left: 75 }, { top: 68, left: 62 }, { top: 72, left: 90 },
+      { top: 96, left: 52 }, { top: 92, left: 82 }, { top: 102, left: 104 },
+      { top: 126, left: 42 }, { top: 130, left: 72 }, { top: 124, left: 108 },
+      { top: 140, left: 90 }
+    ];
+    ornamentPositions.forEach((pos, i) => {
+      const dot = document.createElement("div");
+      dot.className = "ornament";
+      const color = colors[i % colors.length];
+      dot.style.top = `${pos.top}px`;
+      dot.style.left = `${pos.left}px`;
+      dot.style.background = color;
+      dot.style.boxShadow = `0 0 8px ${color}`;
+      dot.style.animationDelay = `${i * 0.2}s`;
+      tree.appendChild(dot);
+    });
+
+    // 4. Live Countdown to Christmas
+    function updateCountdown() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 11, 25);
+      if (now.getMonth() === 11 && now.getDate() === 25) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        return;
+      }
+      if (now > target) {
+        target = new Date(now.getFullYear() + 1, 11, 25);
+      }
+      const diff = target - now;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    }
+    updateCountdown();
+
+    // 5. Gift Open Interaction
+    const giftBtn = document.getElementById("giftBtn");
+    const giftBox = document.getElementById("giftBox");
+    const secret = document.getElementById("secret");
+
+    function toggleGift() {
+      const isOpen = secret.classList.toggle("show");
+      giftBox.classList.toggle("opened", isOpen);
+      giftBtn.textContent = isOpen ? "✦ Hide your gift ✦" : "✦ Tap to open your gift ✦";
+    }
+    giftBtn.addEventListener("click", toggleGift);
+    giftBox.addEventListener("click", toggleGift);
+  </script>
+</body>
+</html>
